@@ -31,7 +31,14 @@ The three main elements (but not values within them, of which more later) can al
  * `study:admin:*` -- enables admin access to all studies
  * `study:*:DEMO` -- enables all permissions to the study `DEMO`
 
-Sadly, because wildcards aren't allowed in the middle of a component, you can't use permissions like: `view:read:DEMO-*` (to allow read access to all views of one particular study). Fortunately this is not an especially common need, as `study:read:DEMO` provides read access to the entire study without needing to use wildcards in this way. And, for security, it is best to keep wildcard usage to restricted roles, as they tend to acquire access to new data without explicit authorization. 
+Sadly, because wildcards aren't allowed in the middle of a component, you can't use permissions like: `view:read:DEMO-*` (to allow read access to all views of one particular study). 
+
+This is a fairly common scenario, as `study:read:DEMO` provides read access to the entire study, but does not allow access to any of the views implicitly. However, for security, it is best to keep wildcard usage to restricted roles, as they tend to acquire access to new data without explicit authorization. 
+
+## Typical assignments
+
+ * Read access to a study (CGPAccrual) and one view (primary): `study:read:CGPAccrual`, `view:read:CGPAccrual-primary`
+ * Write access to a study (CGPAccrual) and one view (primary), including the ability to create records: `study:read:CGPAccrual`, `study:create:CGPAccrual`, `view:read:CGPAccrual-primary`, `view:write:CGPAccrual-primary`
 
 ## Managing roles
 
