@@ -6,12 +6,7 @@ Users are authenticated using an entirely separate component, so it is relativel
 
 ## Permissions all have a form like:
 
-*`type`*:*`permission`*:*`component`*
-
-Where *`type`* is, e.g.,:
-
- * `study`
- * `view`
+*`permission`*:*`component`*
 
 Permissions might be: 
 
@@ -26,22 +21,7 @@ The three main elements (but not values within them, of which more later) can al
 
 ## Example permissions
 
- * `study:read:DEMO` -- enables read access to a study called `DEMO`
- * `view:read:DEMO-track` -- enables read access to a view `track` in a study `DEMO`
- * `study:admin:*` -- enables admin access to all studies
- * `study:*:DEMO` -- enables all permissions to the study `DEMO`
-
-Sadly, because wildcards aren't allowed in the middle of a component, you can't use permissions like: `view:read:DEMO-*` (to allow read access to all views of one particular study). 
-
-This is a fairly common scenario, as `study:read:DEMO` provides read access to the entire study, but does not allow access to any of the views implicitly. However, for security, it is best to keep wildcard usage to restricted roles, as they tend to acquire access to new data without explicit authorization. 
-
-## Typical assignments
-
- * Read access to a study (CGPAccrual) and one view (primary): `study:read:CGPAccrual`, `view:read:CGPAccrual-primary`
- * Write access to a study (CGPAccrual) and one view (primary), including the ability to create records: `study:read:CGPAccrual`, `study:create:CGPAccrual`, `view:read:CGPAccrual-primary`, `view:write:CGPAccrual-primary`
-
-## Managing roles
-
-Roles can be managed from the `Manage roles` menu, which is only enabled for system administrator users. 
-
-System administrator users aren't managed through this permission system, by the way. They are authorized directly by a `ROLE_ADMIN` in Apache Shiro's configuration. 
+ * `read:*` -- enables read access to a study called `DEMO`
+ * `read:track` -- enables read access to a view `track` in a study `DEMO`
+ * `admin` -- enables admin access to a study
+ * `*` -- enables all permissions to a study
